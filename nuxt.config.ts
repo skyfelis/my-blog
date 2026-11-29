@@ -2,17 +2,26 @@
 export default defineNuxtConfig({
   site: {
     url: 'https://blog.skyfelis.jp',
-    name: '潮の香りのする猫の足跡',
+    name: 'みおりん帳',
     trailingSlash: true
   },
 
   modules: [
     '@nuxtjs/sitemap',
     '@nuxt/content',
-    '@nuxtjs/tailwindcss',
     'nuxt-og-image',
     '@nuxt/fonts',
   ],
+
+  css: ['~/assets/css/tailwind.css'],
+
+  postcss: {
+    plugins: {
+      'tailwindcss/nesting': {},
+      tailwindcss: {},
+      autoprefixer: {}
+    }
+  },
 
   nitro: {
     preset: 'cloudflare_module',
@@ -34,6 +43,16 @@ export default defineNuxtConfig({
       '/avatar.png',
       '/feed.xml'
     ]
+  },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'ja' }
+    }
+  },
+
+  experimental: {
+    viewTransition: true
   },
 
   devtools: { enabled: true },
@@ -64,6 +83,12 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
+      {
+        name: 'BIZ UDPGothic',
+        provider: 'google',
+        weights: [400, 700],
+        global: true
+      },
       {
         name: 'Noto Sans JP',
         src: '/fonts/NotoSansJP-Regular.woff2',

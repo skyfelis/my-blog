@@ -3,7 +3,7 @@
         <div ref="container" class="flex min-h-24 w-full justify-center [&_iframe]:!max-w-full"
             :aria-busy="isLoading" />
 
-        <p v-if="isLoading" class="text-center text-xs text-slate-400">
+        <p v-if="isLoading" class="text-center text-xs text-slate-500">
             Xの投稿を読み込んでいます…
         </p>
 
@@ -11,7 +11,7 @@
             <p>投稿を読み込めませんでした。</p>
 
             <a :href="url" target="_blank" rel="noopener noreferrer"
-                class="mt-2 inline-flex items-center gap-1 border-b border-slate-400 text-[#417EBB] transition-colors hover:border-[#5A98D8] hover:text-[#5A98D8]">
+                class="mt-2 inline-flex items-center gap-1 border-b border-slate-400 text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue">
                 Xで投稿を見る
                 <span aria-hidden="true">↗</span>
             </a>

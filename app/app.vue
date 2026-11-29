@@ -1,4 +1,8 @@
 <template>
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-brand-navy focus:shadow-md">
+    本文へスキップ
+  </a>
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
@@ -25,7 +29,7 @@ useHead(() => ({
     {
       rel: 'alternate',
       type: 'application/rss+xml',
-      title: '潮の香りのする猫の足跡 RSS',
+      title: 'みおりん帳 RSS',
       href: `${siteUrl}/feed.xml`
     }
   ]

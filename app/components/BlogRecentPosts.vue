@@ -7,7 +7,7 @@
         </h3>
 
         <!-- 読み込み中表示 -->
-        <div v-if="pending && !recentPosts?.length" class="text-xs text-slate-400 animate-pulse">
+        <div v-if="pending && !recentPosts?.length" class="text-xs text-slate-500 animate-pulse">
             読み込み中...
         </div>
 
@@ -17,7 +17,7 @@
                     <div class="font-medium text-slate-700 group-hover:text-sky-600 transition-colors line-clamp-2">
                         {{ post.title }}
                     </div>
-                    <time class="text-xs text-slate-400 mt-1 block">
+                    <time class="text-xs text-slate-500 mt-1 block">
                         {{ post.date }}
                     </time>
                 </NuxtLink>

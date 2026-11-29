@@ -2,7 +2,7 @@
     <section class="mt-12 border-t border-slate-300 pt-6">
         <div class="grid gap-5 sm:grid-cols-[10rem_1fr] sm:items-start">
             <div>
-                <p class="font-mono text-[10px] tracking-[0.2em] text-[#5A98D8]">
+                <p class="font-mono text-[10px] tracking-[0.2em] text-brand-blue">
                     SUPPORT
                 </p>
 

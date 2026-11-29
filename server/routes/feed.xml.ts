@@ -71,9 +71,9 @@ export default defineEventHandler(async (event) => {
     return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>潮の香りのする猫の足跡</title>
+    <title>みおりん帳</title>
     <link>${siteUrl}/</link>
-    <description>汐猫みおのブログ・日常の記録</description>
+    <description>深瀬みおりのブログ・日常の記録</description>
     <language>ja</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
