@@ -25,7 +25,7 @@
                         {{ ogp.description }}
                     </p>
                 </div>
-                <div class="pt-2 flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
+                <div class="pt-2 flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
                     <span>🌐 {{ ogp.siteName }}</span>
                 </div>
             </div>

@@ -3,7 +3,7 @@
         <div v-if="selectedCategory || monthQuery"
             class="mb-9 flex flex-wrap items-center justify-between gap-3 border-y border-slate-300 py-3 text-sm">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span class="font-mono text-[10px] tracking-[0.18em] text-[#5A98D8]">
+                <span class="font-mono text-[10px] tracking-[0.18em] text-brand-blue">
                     FILTER
                 </span>
 
@@ -20,55 +20,47 @@
             </div>
 
             <button type="button"
-                class="font-mono text-[10px] tracking-[0.12em] text-slate-500 transition-colors hover:text-[#5A98D8]"
+                class="filter-button"
                 @click="clearFilter">
                 CLEAR FILTER
             </button>
         </div>
 
-        <header class="mb-8">
-            <p class="font-mono text-[10px] tracking-[0.28em] text-[#5A98D8]">
-                NOTES
-            </p>
-            <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
+        <header class="mb-8 sm:mb-10">
+            <h1 class="text-3xl font-semibold tracking-tight text-brand-navy">
                 {{ (selectedCategory || monthQuery) ? '絞り込み結果' : '記事一覧' }}
             </h1>
         </header>
 
-        <div v-if="posts && posts.length > 0" class="border-t border-slate-300">
+        <div v-if="posts && posts.length > 0" class="border-t border-brand-line">
             <NuxtLink v-for="post in posts" :key="post.path" :to="post.path"
-                class="group grid gap-3 border-b border-slate-300 py-7 sm:grid-cols-[8rem_1fr] sm:gap-6">
-                <div class="font-mono text-[11px] leading-relaxed text-slate-500">
-                    <time v-if="post.date">
+                class="group grid gap-2 border-b border-brand-line py-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 sm:py-7">
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs leading-5 text-slate-600 sm:flex-col sm:items-start sm:pt-1">
+                    <time v-if="post.date" :datetime="post.date" class="font-mono tabular-nums">
                         {{ post.date }}
                     </time>
 
-                    <p v-if="post.category" class="mt-1 text-[#5A98D8]">
+                    <p v-if="post.category" class="text-brand-red">
                         {{ post.category.parent }} / {{ post.category.child }}
                     </p>
                 </div>
 
                 <div>
                     <h2
-                        class="text-xl font-semibold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-[#5A98D8]">
+                        class="text-xl font-semibold leading-snug tracking-tight text-brand-navy transition-colors group-hover:text-brand-blue group-focus-visible:text-brand-blue">
                         {{ post.title }}
                     </h2>
 
-                    <p class="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+                    <p v-if="post.description" class="mt-2 max-w-2xl text-sm leading-7 text-ink">
                         {{ post.description }}
                     </p>
-
-                    <span
-                        class="mt-4 inline-block font-mono text-[10px] tracking-[0.14em] text-slate-400 transition-colors group-hover:text-[#5A98D8]">
-                        READ NOTE →
-                    </span>
                 </div>
             </NuxtLink>
         </div>
 
         <div v-else class="border-y border-slate-300 py-14 text-center text-sm text-slate-500">
             <p>条件に一致する記事が見つかりませんでした。</p>
-            <button type="button" class="mt-4 font-mono text-[10px] tracking-[0.14em] text-[#5A98D8]"
+            <button type="button" class="filter-button mt-4"
                 @click="clearFilter">
                 SHOW ALL NOTES
             </button>
@@ -160,18 +152,17 @@ const totalPages = computed(() => Math.max(1, Math.ceil((data.value?.total ?? 0)
 
 // SEO メタ情報 & OGP
 useSeoMeta({
-    title: '潮の香りのする猫の足跡',
-    description: '汐猫みおのブログ・日常の記録',
-    ogTitle: '潮の香りのする猫の足跡',
-    ogDescription: '汐猫みおのブログ・日常の記録',
+    title: 'みおりん帳',
+    description: '深瀬みおりのブログ・日常の記録',
+    ogTitle: 'みおりん帳',
+    ogDescription: '深瀬みおりのブログ・日常の記録',
     ogType: 'website',
     twitterCard: 'summary_large_image'
 })
 
 defineOgImage('ShiomioBlogTakumi', {
-    title: '潮の香りのする猫の足跡',
-    category: '汐猫みおのブログ',
-    author: '汐猫みお',
-    date: '2026-07-29'
+    title: 'みおりん帳',
+    category: '深瀬みおりのブログ',
+    author: '深瀬みおり'
 })
 </script>

@@ -1,4 +1,5 @@
-import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineCollection, defineContentConfig } from '@nuxt/content'
+import { z } from 'zod'
 import { defineSitemapSchema } from '@nuxtjs/sitemap/content'
 
 export default defineContentConfig({
@@ -15,7 +16,7 @@ export default defineContentConfig({
         }),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
-        sitemap: defineSitemapSchema(),
+        sitemap: defineSitemapSchema({ z }),
       })
     })
   }
