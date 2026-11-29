@@ -7,7 +7,7 @@
         </h3>
 
         <!-- 読み込み中表示 -->
-        <div v-if="pending && !posts?.length" class="text-xs text-slate-400 animate-pulse">
+        <div v-if="pending && !posts?.length" class="text-xs text-slate-500 animate-pulse">
             読み込み中...
         </div>
 

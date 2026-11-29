@@ -1,34 +1,34 @@
 <template>
-    <div class="mx-auto max-w-4xl">
-        <header class="border-b border-slate-300 pb-10">
-            <p class="mb-5 text-xs font-semibold tracking-[0.24em] text-[#5A98D8]">
+    <div>
+        <header class="border-b border-brand-line pb-10">
+            <p class="mb-5 text-xs font-semibold tracking-[0.24em] text-brand-blue">
                 PRIVACY
             </p>
 
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 class="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
                 プライバシーポリシー
             </h1>
 
-            <p class="mt-5 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+            <p class="mt-5 text-[15px] leading-8 text-ink sm:text-base">
                 当ブログにおける個人情報の取り扱い、アクセス解析、
                 著作権および免責事項について記載しています。
             </p>
         </header>
 
         <!-- 個人情報 -->
-        <section class="grid gap-6 border-b border-slate-300 py-10 sm:grid-cols-[10rem_1fr]">
+        <section class="grid gap-6 border-b border-brand-line py-10 sm:grid-cols-[10rem_1fr]">
             <div>
-                <p class="text-xs font-semibold tracking-[0.2em] text-[#5A98D8]">
+                <p class="text-xs font-semibold tracking-[0.2em] text-brand-blue">
                     01
                 </p>
-                <h2 class="mt-2 text-base font-bold text-slate-900">
+                <h2 class="mt-2 text-lg font-bold text-brand-navy">
                     個人情報
                 </h2>
             </div>
 
-            <div class="space-y-8 text-sm leading-7 text-slate-600">
+            <div class="space-y-8 text-[15px] leading-8 text-ink">
                 <section>
-                    <h3 class="font-semibold text-slate-900">
+                    <h3 class="font-semibold text-brand-navy">
                         1. 個人情報の利用目的
                     </h3>
                     <p class="mt-2">
@@ -39,7 +39,7 @@
                 </section>
 
                 <section>
-                    <h3 class="font-semibold text-slate-900">
+                    <h3 class="font-semibold text-brand-navy">
                         2. 個人情報の第三者提供
                     </h3>
                     <p class="mt-2">
@@ -54,7 +54,7 @@
                 </section>
 
                 <section>
-                    <h3 class="font-semibold text-slate-900">
+                    <h3 class="font-semibold text-brand-navy">
                         3. 開示・訂正・削除等
                     </h3>
                     <p class="mt-2">
@@ -66,17 +66,17 @@
         </section>
 
         <!-- アクセス解析 -->
-        <section class="grid gap-6 border-b border-slate-300 py-10 sm:grid-cols-[10rem_1fr]">
+        <section class="grid gap-6 border-b border-brand-line py-10 sm:grid-cols-[10rem_1fr]">
             <div>
-                <p class="text-xs font-semibold tracking-[0.2em] text-[#5A98D8]">
+                <p class="text-xs font-semibold tracking-[0.2em] text-brand-blue">
                     02
                 </p>
-                <h2 class="mt-2 text-base font-bold text-slate-900">
+                <h2 class="mt-2 text-lg font-bold text-brand-navy">
                     アクセス解析
                 </h2>
             </div>
 
-            <div class="space-y-4 text-sm leading-7 text-slate-600">
+            <div class="space-y-4 text-[15px] leading-8 text-ink">
                 <p>
                     当ブログでは、アクセス解析のためにGoogle アナリティクスを利用しています。
                     Google アナリティクスは、トラフィックデータの収集にCookieを使用しています。
@@ -92,7 +92,7 @@
                     詳細は
                     <a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank"
                         rel="noopener noreferrer"
-                        class="border-b border-[#5A98D8]/40 text-[#417EBB] transition-colors hover:text-[#5A98D8]">
+                        class="border-b border-brand-blue/40 text-brand-navy transition-colors hover:text-brand-blue">
                         Google アナリティクス利用規約
                     </a>
                     をご確認ください。
@@ -101,19 +101,19 @@
         </section>
 
         <!-- 著作権・免責事項 -->
-        <section class="grid gap-6 border-b border-slate-300 py-10 sm:grid-cols-[10rem_1fr]">
+        <section class="grid gap-6 border-b border-brand-line py-10 sm:grid-cols-[10rem_1fr]">
             <div>
-                <p class="text-xs font-semibold tracking-[0.2em] text-[#5A98D8]">
+                <p class="text-xs font-semibold tracking-[0.2em] text-brand-blue">
                     03
                 </p>
-                <h2 class="mt-2 text-base font-bold text-slate-900">
+                <h2 class="mt-2 text-lg font-bold text-brand-navy">
                     著作権・免責
                 </h2>
             </div>
 
-            <div class="space-y-8 text-sm leading-7 text-slate-600">
+            <div class="space-y-8 text-[15px] leading-8 text-ink">
                 <section>
-                    <h3 class="font-semibold text-slate-900">
+                    <h3 class="font-semibold text-brand-navy">
                         1. 免責事項
                     </h3>
 
@@ -131,7 +131,7 @@
                 </section>
 
                 <section>
-                    <h3 class="font-semibold text-slate-900">
+                    <h3 class="font-semibold text-brand-navy">
                         2. 著作権について
                     </h3>
 
@@ -143,7 +143,7 @@
                 </section>
 
                 <section>
-                    <h3 class="font-semibold text-slate-900">
+                    <h3 class="font-semibold text-brand-navy">
                         3. codocについて
                     </h3>
 
@@ -152,14 +152,14 @@
                         支援手続きや決済に関する情報はcodocによって取り扱われます。
                         詳細は
                         <a href="https://codoc.jp/ja/docs/privacypolicy" target="_blank" rel="noopener noreferrer"
-                            class="border-b border-[#5A98D8]/40 text-[#417EBB] transition-colors hover:text-[#5A98D8]">
+                            class="border-b border-brand-blue/40 text-brand-navy transition-colors hover:text-brand-blue">
                             codocのプライバシーポリシー
                         </a>
                         をご確認ください。
                     </p>
                 </section>
                 <section>
-                    <h3 class="font-semibold text-slate-900">
+                    <h3 class="font-semibold text-brand-navy">
                         4. Xの埋め込みコンテンツについて
                     </h3>
 
@@ -168,21 +168,21 @@
                         埋め込みコンテンツの表示に際して、XがCookie等を使用し、
                         閲覧情報を取得する場合があります。詳細は
                         <a href="https://x.com/ja/privacy" target="_blank" rel="noopener noreferrer"
-                            class="border-b border-[#5A98D8]/40 text-[#417EBB] transition-colors hover:text-[#5A98D8]">
+                            class="border-b border-brand-blue/40 text-brand-navy transition-colors hover:text-brand-blue">
                             Xのプライバシーポリシー
                         </a>
                         をご確認ください。
                     </p>
                 </section>
 
-                <p class="border-t border-slate-200 pt-4 text-xs text-slate-400">
+                <p class="border-t border-brand-line pt-4 text-xs text-slate-500">
                     制定日：2026年3月30日
                 </p>
             </div>
         </section>
 
         <footer class="pt-8">
-            <NuxtLink to="/" class="text-sm text-slate-500 transition-colors hover:text-[#5A98D8]">
+            <NuxtLink to="/" class="text-sm text-slate-500 transition-colors hover:text-brand-blue">
                 ← 記事一覧へ戻る
             </NuxtLink>
         </footer>
@@ -191,7 +191,7 @@
 
 <script setup lang="ts">
 useSeoMeta({
-    title: 'プライバシーポリシー | 潮の香りのする猫の足跡',
-    description: '「潮の香りのする猫の足跡」のプライバシーポリシー、アクセス解析、著作権・免責事項に関するページです。'
+    title: 'プライバシーポリシー | みおりん帳',
+    description: '「みおりん帳」のプライバシーポリシー、アクセス解析、著作権・免責事項に関するページです。'
 })
 </script>

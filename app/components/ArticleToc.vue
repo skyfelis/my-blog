@@ -2,20 +2,20 @@
     <nav aria-label="この記事の目次">
         <ol class="border-l border-slate-200">
             <li v-for="link in links" :key="link.id">
-                <a :href="`#${link.id}`" class="-ml-px block border-l py-1.5 pl-4 text-xs leading-5 transition-colors"
+                <a :href="`#${link.id}`" :aria-current="activeId === link.id ? 'location' : undefined" class="-ml-px block border-l py-1.5 pl-4 text-xs leading-5 transition-colors"
                     :class="activeId === link.id
-                        ? 'border-[#5A98D8] font-semibold text-[#417EBB]'
-                        : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-900'
+                        ? 'border-brand-red bg-brand-red/5 font-semibold text-brand-navy'
+                        : 'border-transparent text-slate-500 hover:bg-brand-paper hover:text-brand-blue'
                         " @click="scrollToHeading($event, link.id)">
                     {{ link.text }}
                 </a>
 
                 <ol v-if="link.children?.length" class="pb-1">
                     <li v-for="child in link.children" :key="child.id">
-                        <a :href="`#${child.id}`"
+                        <a :href="`#${child.id}`" :aria-current="activeId === child.id ? 'location' : undefined"
                             class="-ml-px block border-l py-1.5 pl-7 text-xs leading-5 transition-colors" :class="activeId === child.id
-                                ? 'border-[#5A98D8] font-medium text-[#417EBB]'
-                                : 'border-transparent text-slate-400 hover:border-slate-300 hover:text-slate-800'
+                                ? 'border-brand-red bg-brand-red/5 font-medium text-brand-navy'
+                                : 'border-transparent text-slate-500 hover:bg-brand-paper hover:text-brand-blue'
                                 " @click="scrollToHeading($event, child.id)">
                             {{ child.text }}
                         </a>
@@ -102,7 +102,7 @@ const scrollToHeading = (event: MouseEvent, id: string) => {
     }
 
     heading.scrollIntoView({
-        behavior: 'smooth',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
         block: 'start'
     })
 

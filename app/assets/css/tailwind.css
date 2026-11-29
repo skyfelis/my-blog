@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :where(a, button, summary):focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand-blue;
+  }
+}
+
+@layer components {
+  .nav-item {
+    @apply flex min-h-[54px] items-center border-t border-brand-line px-5 text-[15px] text-brand-navy transition-colors hover:text-brand-blue sm:border-t-0 sm:px-[18px];
+  }
+
+  .nav-item.nav-selected {
+    @apply font-bold text-brand-navy shadow-[inset_3px_0_0_#b32b40] sm:shadow-[inset_0_-3px_0_#b32b40];
+  }
+
+  .filter-button {
+    @apply min-h-12 rounded-full bg-brand-blue px-5 text-sm font-medium text-white hover:bg-brand-navy active:shadow-inner;
+  }
+}
+
+
+/* ページ遷移アニメーション（View Transitions API） */
+::view-transition-old(root) {
+  animation: 150ms ease-out both page-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 300ms ease-out both page-fade-in;
+}
+
+/* ヘッダーは動かさない */
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
