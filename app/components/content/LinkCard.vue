@@ -12,28 +12,28 @@
         </div>
 
         <!-- 取得完了時 -->
-        <a v-else-if="ogp" :href="url" target="_blank" rel="noopener noreferrer"
+        <a v-else :href="url" target="_blank" rel="noopener noreferrer"
             class="group flex flex-col sm:flex-row items-stretch border border-slate-200 hover:border-sky-300 bg-white rounded-xl overflow-hidden shadow-sm hover:shadow transition-all no-underline">
             <!-- テキスト情報 -->
             <div class="p-4 flex-1 flex flex-col justify-between min-w-0">
                 <div class="space-y-1.5">
                     <p
                         class="font-bold text-slate-800 group-hover:text-sky-600 transition-colors text-sm sm:text-base line-clamp-2 leading-snug">
-                        {{ ogp.title }}
+                        {{ ogp?.title && ogp.title !== url ? ogp.title : label || url }}
                     </p>
-                    <p v-if="ogp.description" class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                    <p v-if="ogp?.description" class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                         {{ ogp.description }}
                     </p>
                 </div>
                 <div class="pt-2 flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                    <span>🌐 {{ ogp.siteName }}</span>
+                    <span>🌐 {{ ogp?.siteName || url }}</span>
                 </div>
             </div>
 
             <!-- サムネイル画像 -->
-            <div v-if="ogp.image"
+            <div v-if="ogp?.image"
                 class="sm:w-36 h-32 sm:h-auto bg-slate-100 shrink-0 overflow-hidden relative border-t sm:border-t-0 sm:border-l border-slate-100">
-                <img :src="ogp.image" :alt="ogp.title"
+                <img :src="ogp.image" alt="" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             </div>
         </a>
@@ -43,6 +43,7 @@
 <script setup lang="ts">
 const props = defineProps<{
     url: string
+    label?: string
 }>()
 
 // サーバーAPIからOGP情報を非同期取得

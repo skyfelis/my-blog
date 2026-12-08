@@ -1,3 +1,5 @@
+import standaloneLinks from './markdown/standalone-links'
+
 // nuxt.config.ts
 export default defineNuxtConfig({
   site: {
@@ -62,6 +64,7 @@ export default defineNuxtConfig({
   content: {
     build: {
       markdown: {
+        rehypePlugins: { embedLinkCards: { instance: standaloneLinks } },
         toc: {
           depth: 3,
           searchDepth: 3
